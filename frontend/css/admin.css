@@ -1,0 +1,304 @@
+/* ============================================
+   SeMarket — admin.css
+   Admin-specific page styles
+   ============================================ */
+
+/* --- System Health Cards --- */
+.health-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--sp-4);
+}
+
+.health-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--sp-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+}
+
+.health-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.health-card__name {
+    font-size: var(--fs-base);
+    font-weight: var(--fw-semibold);
+}
+
+.health-card__status {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+}
+
+.health-card__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+.health-card__dot--up {
+    background: var(--success);
+}
+
+.health-card__dot--down {
+    background: var(--danger);
+}
+
+.health-card__dot--degraded {
+    background: var(--warning);
+}
+
+.health-card__status-text {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+}
+
+.health-card__status-text--up {
+    color: var(--success);
+}
+
+.health-card__status-text--down {
+    color: var(--danger);
+}
+
+.health-card__status-text--degraded {
+    color: var(--warning);
+}
+
+.health-card__metrics {
+    display: flex;
+    gap: var(--sp-4);
+}
+
+.health-card__metric {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.health-card__metric-label {
+    font-size: var(--fs-xs);
+    color: var(--text-tertiary);
+}
+
+.health-card__metric-value {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--text-primary);
+}
+
+/* --- MLOps Section --- */
+.mlops-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-6);
+}
+
+.mlops-model-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--sp-6);
+}
+
+.mlops-model-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--sp-5);
+}
+
+.mlops-model-card__title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-semibold);
+}
+
+.mlops-model-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-4);
+}
+
+.mlops-model-stat {
+    text-align: center;
+    padding: var(--sp-3);
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius-md);
+}
+
+.mlops-model-stat__value {
+    font-family: var(--font-heading);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--sp-1);
+}
+
+.mlops-model-stat__label {
+    font-size: var(--fs-xs);
+    color: var(--text-tertiary);
+}
+
+.mlops-drift-chart {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--sp-6);
+}
+
+.mlops-drift-chart__title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-semibold);
+    margin-bottom: var(--sp-4);
+}
+
+.mlops-threshold {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-xs);
+    color: var(--text-tertiary);
+    margin-top: var(--sp-3);
+}
+
+.mlops-threshold__line {
+    width: 20px;
+    height: 2px;
+    background: var(--danger);
+}
+
+/* --- Activity Log --- */
+.activity-log {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+}
+
+.activity-log__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--sp-4) var(--sp-5);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.activity-log__title {
+    font-family: var(--font-heading);
+    font-weight: var(--fw-semibold);
+}
+
+.activity-log__list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-5);
+    border-bottom: 1px solid var(--border-color);
+    transition: background var(--transition-fast);
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-item:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.activity-item__icon {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: var(--fs-xs);
+}
+
+.activity-item__icon--login {
+    background: var(--info-subtle);
+    color: var(--info);
+}
+
+.activity-item__icon--scrape {
+    background: var(--success-subtle);
+    color: var(--success);
+}
+
+.activity-item__icon--model {
+    background: var(--accent-subtle);
+    color: var(--accent);
+}
+
+.activity-item__icon--error {
+    background: var(--danger-subtle);
+    color: var(--danger);
+}
+
+.activity-item__content {
+    flex: 1;
+}
+
+.activity-item__text {
+    font-size: var(--fs-sm);
+    color: var(--text-primary);
+}
+
+.activity-item__time {
+    font-size: var(--fs-xs);
+    color: var(--text-tertiary);
+    margin-top: 2px;
+}
+
+/* --- Usage Stats --- */
+.usage-charts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-6);
+}
+
+.usage-chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--sp-6);
+}
+
+.usage-chart-card__title {
+    font-family: var(--font-heading);
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-semibold);
+    margin-bottom: var(--sp-4);
+}
+
+/* --- Manual Action Buttons --- */
+.action-bar {
+    display: flex;
+    gap: var(--sp-3);
+    margin-top: var(--sp-4);
+    flex-wrap: wrap;
+}
+
+@media (max-width: 1023px) {
+
+    .mlops-grid,
+    .usage-charts {
+        grid-template-columns: 1fr;
+    }
+}
