@@ -1,0 +1,25 @@
+[36mvite v6.4.1 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 28 modules transformed.
+[31m✗[39m Build failed in 146ms
+[31merror during build:
+[31mjs/components/header.js (67:19): Identifier "getCurrentPath" has already been declared[31m
+file: [36mC:/Users/62812/OneDrive/Desktop/Project-SeMarket/frontend/js/components/header.js:67:19[31m
+[33m
+65: 
+66: import { logout } from '../store.js';
+67: import { navigate, getCurrentPath } from '../router.js';
+                       ^
+68: 
+69: /**
+[31m
+    at getRollupError (file:///C:/Users/62812/OneDrive/Desktop/Project-SeMarket/frontend/node_modules/rollup/dist/es/shared/parseAst.js:402:41)
+    at error (file:///C:/Users/62812/OneDrive/Desktop/Project-SeMarket/frontend/node_modules/rollup/dist/es/shared/parseAst.js:398:42)
+    at Module.error (file:///C:/Users/62812/OneDrive/Desktop/Project-SeMarket/frontend/node_modules/rollup/dist/es/shared/node-entry.js:17040:16)
+    at Module.addImport (file:///C:/Users/62812/OneDrive/Desktop/Project-SeMarket/frontend/node_modules/rollup/dist/es/shared/node-entry.js:17567:22)
+    at ImportDeclaration.initialise (file:///C:/Users/62812/OneDrive/Desktop/Project-SeMarket/frontend/node_modules/rollup/dist/es/shared/node-entry.js:13090:28)
+    at convertNode (file:///C:/Users/62812/OneDrive/Desktop/Project-SeMarket/frontend/node_modules/rollup/dist/es/shared/node-entry.js:16437:10)
+    at convertNodeList (file:///C:/Users/62812/OneDrive/Desktop/Project-SeMarket/frontend/node_modules/rollup/dist/es/shared/node-entry.js:16447:38)
+    at Array.program (file:///C:/Users/62812/OneDrive/Desktop/Project-SeMarket/frontend/node_modules/rollup/dist/es/shared/node-entry.js:16297:21)
+    at convertNode (file:///C:/Users/62812/OneDrive/Desktop/Project-SeMarket/frontend/node_modules/rollup/dist/es/shared/node-entry.js:16436:28)
+    at convertProgram (file:///C:/Users/62812/OneDrive/Desktop/Project-SeMarket/frontend/node_modules/rollup/dist/es/shared/node-entry.js:15677:12)[39m

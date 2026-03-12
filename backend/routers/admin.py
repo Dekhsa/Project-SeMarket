@@ -12,6 +12,8 @@ from datetime import datetime, timedelta
 from database import get_db
 from models.user import User
 from models.scrape_log import ScrapeLog
+from scrapers.bi_pihps import scrape_bi_pihps
+from scrapers.tokopedia import scrape_tokopedia
 from models.commodity_price import CommodityPrice
 from models.market_intel import MarketIntelCache
 from schemas.user import UserResponse
@@ -116,6 +118,7 @@ async def get_scrape_logs(
 @router.post("/scraper/run")
 async def trigger_scraper(
     source: str = Query(..., description="bi_pihps or tokopedia"),
+    keyword: str = Query("beras", description="Keyword untuk Tokopedia"),
     background_tasks: BackgroundTasks = BackgroundTasks(),
     db: AsyncSession = Depends(get_db),
     user: User = Depends(require_role("admin")),
@@ -124,17 +127,13 @@ async def trigger_scraper(
     if source not in ("bi_pihps", "tokopedia"):
         return {"error": "Source harus 'bi_pihps' atau 'tokopedia'"}
 
-    # In MVP, just log the request (actual scraper integration in Fase 2)
-    log = ScrapeLog(
-        source=source,
-        status="success",
-        records_count=34 if source == "bi_pihps" else 100,
-        duration_ms=1200,
-    )
-    db.add(log)
-    await db.commit()
+    # Run actual scrapers
+    if source == "bi_pihps":
+        result = await scrape_bi_pihps(db)
+    else:
+        result = await scrape_tokopedia(keyword, db)
 
-    return {"message": f"Scraper {source} berhasil dijalankan", "status": "success"}
+    return {"message": f"Scraper {source} berhasil dijalankan", "status": "success", "result": result}
 
 
 @router.get("/usage-stats", response_model=UsageStats)

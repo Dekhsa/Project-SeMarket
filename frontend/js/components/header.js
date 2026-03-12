@@ -4,41 +4,41 @@
  */
 
 import { getUsername, getRole } from '../store.js';
-import { getCurrentPath } from '../router.js';
+import { getCurrentPath, navigate } from '../router.js';
 import { toggleSidebar, getIcon } from './sidebar.js';
 import { capitalize } from '../utils/format.js';
 
 const breadcrumbMap = {
-    '/petani': ['Dashboard'],
-    '/petani/forecast': ['Dashboard', 'Prediksi Harga'],
-    '/petani/arbitrage': ['Dashboard', 'Arbitrase Regional'],
-    '/petani/harvest': ['Dashboard', 'Rencana Panen'],
-    '/umkm': ['Dashboard'],
-    '/umkm/market-intel': ['Dashboard', 'Market Intel'],
-    '/umkm/pricing': ['Dashboard', 'Posisi Harga'],
-    '/umkm/competitors': ['Dashboard', 'Peta Kompetitor'],
-    '/admin': ['Dashboard'],
-    '/admin/system-health': ['Dashboard', 'System Health'],
-    '/admin/mlops': ['Dashboard', 'MLOps Monitor'],
-    '/admin/usage': ['Dashboard', 'Statistik Penggunaan'],
+  '/petani': ['Dashboard'],
+  '/petani/forecast': ['Dashboard', 'Prediksi Harga'],
+  '/petani/arbitrage': ['Dashboard', 'Arbitrase Regional'],
+  '/petani/harvest': ['Dashboard', 'Rencana Panen'],
+  '/umkm': ['Dashboard'],
+  '/umkm/market-intel': ['Dashboard', 'Market Intel'],
+  '/umkm/pricing': ['Dashboard', 'Posisi Harga'],
+  '/umkm/competitors': ['Dashboard', 'Peta Kompetitor'],
+  '/admin': ['Dashboard'],
+  '/admin/system-health': ['Dashboard', 'System Health'],
+  '/admin/mlops': ['Dashboard', 'MLOps Monitor'],
+  '/admin/usage': ['Dashboard', 'Statistik Penggunaan'],
 };
 
 /**
  * Render header HTML
  */
 export function renderHeader() {
-    const username = getUsername();
-    const role = getRole();
-    const path = getCurrentPath();
-    const crumbs = breadcrumbMap[path] || ['Dashboard'];
-    const initials = username.substring(0, 2).toUpperCase();
+  const username = getUsername();
+  const role = getRole();
+  const path = getCurrentPath();
+  const crumbs = breadcrumbMap[path] || ['Dashboard'];
+  const initials = username.substring(0, 2).toUpperCase();
 
-    const breadcrumbHtml = crumbs.map((c, i) => {
-        if (i === crumbs.length - 1) return `<span>${c}</span>`;
-        return `${c} <span style="color:var(--text-tertiary)">/</span>`;
-    }).join(' ');
+  const breadcrumbHtml = crumbs.map((c, i) => {
+    if (i === crumbs.length - 1) return `<span>${c}</span>`;
+    return `${c} <span style="color:var(--text-tertiary)">/</span>`;
+  }).join(' ');
 
-    return `
+  return `
     <header class="header" id="header">
       <div class="header__left">
         <button class="header__toggle" id="sidebar-toggle-btn" aria-label="Toggle sidebar">
@@ -63,12 +63,24 @@ export function renderHeader() {
   `;
 }
 
+import { logout } from '../store.js';
+
 /**
  * Bind header events
  */
 export function bindHeaderEvents() {
-    const toggleBtn = document.getElementById('sidebar-toggle-btn');
-    if (toggleBtn) {
-        toggleBtn.addEventListener('click', toggleSidebar);
-    }
+  const toggleBtn = document.getElementById('sidebar-toggle-btn');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', toggleSidebar);
+  }
+
+  const userBtn = document.getElementById('user-menu-btn');
+  if (userBtn) {
+    userBtn.addEventListener('click', () => {
+      if (confirm('Apakah Anda yakin ingin keluar (logout)?')) {
+        logout();
+        navigate('/login');
+      }
+    });
+  }
 }

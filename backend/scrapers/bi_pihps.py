@@ -72,8 +72,7 @@ PROVINCES = {
     "92": "Papua Barat",
     "65": "Kalimantan Utara",
 }
-
-BASE_URL = "https://hargapangan.id"
+BASE_URL = "https://www.bi.go.id/hargapangan"
 
 
 async def scrape_bi_pihps(db: AsyncSession) -> Dict:
@@ -89,19 +88,25 @@ async def scrape_bi_pihps(db: AsyncSession) -> Dict:
         async with httpx.AsyncClient(timeout=30) as client:
             # Try to hit the real API
             today = date.today()
-            url = f"{BASE_URL}/TabelHarga/GetDetailGridData2"
+            url = f"{BASE_URL}/Website/Home/GetDetailGridData2"
+            
+            # Map month to English for the date parameter
+            months_en = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+            date_str = f"{today.day} {months_en[today.month - 1]} {today.year}"
 
             for com_id, com_name in list(COMMODITIES.items())[:5]:  # Limit for MVP
                 try:
-                    response = await client.post(url, data={
-                        "priceTypeId": "1",
-                        "comGroupId": "1",
-                        "commodityIds": com_id,
-                        "provIds": "",
-                        "regIds": "",
-                        "startDate": today.strftime("%d/%m/%Y"),
-                        "endDate": today.strftime("%d/%m/%Y"),
-                    }, headers={
+                    timestamp = int(datetime.utcnow().timestamp() * 1000)
+                    params = {
+                        "ProvId": "0",
+                        "PriceTypeId": "1",
+                        "ComId": com_id,
+                        "date": date_str,
+                        "isPasokan": "1",
+                        "_": timestamp
+                    }
+
+                    response = await client.get(url, params=params, headers={
                         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0",
                         "Referer": BASE_URL,
                     })
@@ -155,15 +160,46 @@ async def _parse_and_store(
     """Parse PIHPS response and store into database."""
     count = 0
     try:
-        # Response format varies — handle both list and dict
         rows = data if isinstance(data, list) else data.get("data", [])
+        
+        reverse_provs = {v.lower(): k for k, v in PROVINCES.items()}
+        reverse_provs["d i yogyakarta"] = "34"
+        reverse_provs["kepulauan bangka belitung"] = "19"
 
         for row in rows:
-            prov_id = str(row.get("provId", row.get("prov_id", "")))
-            prov_name = PROVINCES.get(prov_id, prov_id)
-            price = row.get("price", row.get("nilai", 0))
+            # We only care about Level 1 (Province)
+            level = row.get("level")
+            if level != 1:
+                continue
 
-            if not price or not prov_id:
+            prov_name_raw = row.get("name", "").strip()
+            prov_id = reverse_provs.get(prov_name_raw.lower())
+            
+            # Fuzzy fallback
+            if not prov_id:
+                for k, v in PROVINCES.items():
+                    if v.lower() in prov_name_raw.lower() or prov_name_raw.lower() in v.lower():
+                        prov_id = k
+                        break
+
+            if not prov_id:
+                logger.warning(f"Could not map province name: {prov_name_raw}")
+                continue
+
+            prov_name = PROVINCES[prov_id]
+
+            # The keys are like "12/03/2026"
+            date_key = date_observed.strftime("%d/%m/%Y")
+            price = row.get(date_key)
+            
+            # Fallback to any recent day if current date missing
+            if price is None or str(price).strip() == "" or str(price).strip() == "-":
+                for k in sorted(row.keys(), reverse=True):
+                    if k.count('/') == 2 and row[k]:
+                        price = row[k]
+                        break
+
+            if not price:
                 continue
 
             price_record = CommodityPrice(

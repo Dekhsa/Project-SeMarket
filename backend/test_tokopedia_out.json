@@ -1,0 +1,126 @@
+[
+  {
+    "data": {
+      "searchProductV5": {
+        "header": {
+          "totalData": 1870,
+          "responseCode": 0
+        },
+        "data": {
+          "products": [
+            {
+              "id": 16211984798,
+              "name": "CAP IBU Sambal Ikan Roa POT 1000gr",
+              "price": {
+                "text": "Rp199.900",
+                "number": 199900
+              },
+              "shop": {
+                "name": "Cap Ibu Shop"
+              }
+            },
+            {
+              "id": 12835465323,
+              "name": "Sambal Roa Planto 120 gram",
+              "price": {
+                "text": "Rp46.900",
+                "number": 46900
+              },
+              "shop": {
+                "name": "Sayurbox"
+              }
+            },
+            {
+              "id": 582468620,
+              "name": "CAP IBU Sambal Ikan Roa 140gr",
+              "price": {
+                "text": "Rp55.000",
+                "number": 55000
+              },
+              "shop": {
+                "name": "Cap Ibu Shop"
+              }
+            },
+            {
+              "id": 1862632549,
+              "name": "Sambal Bojo ROa manado, Sambal Udang kemasan sachet 20 gr",
+              "price": {
+                "text": "Rp4.490",
+                "number": 4490
+              },
+              "shop": {
+                "name": "SamBhojo Sambal Viral"
+              }
+            },
+            {
+              "id": 12749379247,
+              "name": "CAP IBU TER-ENAK Bundling Sambal Teri Sambal Cumi Sambal Ikan Roa Asap",
+              "price": {
+                "text": "Rp80.000",
+                "number": 80000
+              },
+              "shop": {
+                "name": "Cap Ibu Shop"
+              }
+            },
+            {
+              "id": 1911023128,
+              "name": "SAMBAL CAKALANG/TONGKOL/ROA/IKAN ASIN JAMBAL/ SAMBEL MR CRISPY",
+              "price": {
+                "text": "Rp29.800",
+                "number": 29800
+              },
+              "shop": {
+                "name": "MR CRISPY OFFICIAL"
+              }
+            },
+            {
+              "id": 673617552,
+              "name": "Sambel Roa Judes / Sambal Roa Judes",
+              "price": {
+                "text": "Rp44.200",
+                "number": 44200
+              },
+              "shop": {
+                "name": "Pisang Goreng Madu Bu Nanik"
+              }
+            },
+            {
+              "id": 100272740062,
+              "name": "SamBhojo Sambal Roa Manado (Bojo Rondo) 2pc Sambal Sachet 20gr",
+              "price": {
+                "text": "Rp8.082",
+                "number": 8082
+              },
+              "shop": {
+                "name": "SamBhojo Sambal Viral"
+              }
+            },
+            {
+              "id": 1862653653,
+              "name": "Sambal Bojo paket JAR legkap ALL VARIAN, Baby cumi, Roa, Sambal bawang",
+              "price": {
+                "text": "Rp81.000",
+                "number": 81000
+              },
+              "shop": {
+                "name": "SamBhojo Sambal Viral"
+              }
+            },
+            {
+              "id": 100272764605,
+              "name": "SamBhojo Sambal Viral Paket FULL TOPPING 15pc, Sambal Baby Cumi, Paru, Udang, Roa, Ati",
+              "price": {
+                "text": "Rp59.310",
+                "number": 59310
+              },
+              "shop": {
+                "name": "SamBhojo Sambal Viral"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+]

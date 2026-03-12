@@ -18,7 +18,7 @@ from models.scrape_log import ScrapeLog
 
 logger = logging.getLogger(__name__)
 
-GQL_URL = "https://gql.tokopedia.com/graphql/SearchProductQueryV5"
+GQL_URL = "https://gql.tokopedia.com/graphql/SearchProductV5Query"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36",
@@ -33,8 +33,8 @@ HEADERS = {
 
 # GraphQL query for product search
 SEARCH_QUERY = """
-query SearchProductQueryV5($params: String!) {
-  ace_search_product_v4(params: $params) {
+query SearchProductV5Query($params: String!) {
+  searchProductV5(params: $params) {
     header {
       totalData
       totalDataText
@@ -83,11 +83,11 @@ async def scrape_tokopedia(
                 try:
                     params = f"device=desktop&navsource=home&ob=23&page={page}&q={keyword}&related=true&rows=30&source=search&st=product&start={((page - 1) * 30)}"
 
-                    payload = {
-                        "operationName": "SearchProductQueryV5",
+                    payload = [{
+                        "operationName": "SearchProductV5Query",
                         "variables": {"params": params},
                         "query": SEARCH_QUERY,
-                    }
+                    }]
 
                     response = await client.post(
                         GQL_URL,
@@ -159,14 +159,23 @@ async def scrape_tokopedia(
     }
 
 
-def _parse_products(data: dict, keyword: str) -> List[Dict]:
+def _parse_products(data, keyword: str) -> List[Dict]:
     """Parse GraphQL response into flat product dicts."""
     products = []
     try:
-        search_data = data.get("data", {}).get("ace_search_product_v4", {})
+        if isinstance(data, list) and len(data) > 0:
+            data = data[0]
+
+        search_data = data.get("data", {}).get("searchProductV5", {})
         product_list = search_data.get("data", {}).get("products", [])
 
         for p in product_list:
+            name_lower = p.get("name", "").lower()
+            
+            # Anti-spam filter
+            if any(spam in name_lower for spam in ["case", "sleeve", "tempered", "casing"]):
+                continue
+
             # Parse sold count text like "100+ terjual" → 100
             sold_text = str(p.get("countSold", "0"))
             sold_count = 0
@@ -182,6 +191,10 @@ def _parse_products(data: dict, keyword: str) -> List[Dict]:
                 price = price_data.get("number", 0)
             elif isinstance(price_data, (int, float)):
                 price = int(price_data)
+
+            # Basic validation
+            if price < 1000:
+                continue
 
             # Shop tier mapping
             shop = p.get("shop", {})
